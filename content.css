@@ -1,0 +1,127 @@
+/* Hide the Ask Gemini input container when the toggle is active */
+.gemini-ext-hidden {
+  display: none !important;
+}
+
+/* Always hide disclaimers to free up space */
+hallucination-disclaimer,
+.hallucination-disclaimer,
+condensed-tos-disclaimer,
+.condensed-tos-disclaimer {
+  display: none !important;
+}
+
+/* Remove min-height to let container collapse when disclaimers are hidden */
+input-container {
+  min-height: auto !important;
+}
+
+/* Remove gradient backgrounds from input area */
+[class*="input-gradient"] {
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Remove the fade gradient pseudo-element above input container */
+input-container::before,
+.input-gradient::before,
+[class*="input-gradient"]::before {
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Remove fade effects from chat scroll containers */
+.chat-history-scroll-container,
+.chat-container,
+infinite-scroller {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+
+/* Remove any fade masks on content areas */
+[class*="fade-mask"],
+[class*="scroll-fade"],
+[class*="vertical-scroll"] {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* Hide gradient overlays that cause fading text */
+.top-gradient,
+.bottom-gradient {
+  display: none !important;
+}
+
+/* === TOP BAR TOGGLE FEATURE === */
+
+/* Hide any element with the top bar hidden class */
+.gemini-ext-topbar-hidden {
+  display: none !important;
+}
+
+/* Hide the menus from CSS directly as well: early.js puts the class on <html>
+   at document_start, so they never paint on load. */
+html.gemini-topbar-hidden bard-sidenav,
+html.gemini-topbar-hidden top-bar-actions,
+html.gemini-topbar-hidden .side-nav-menu-button,
+html.gemini-topbar-hidden .boqOnegoogleliteOgbOneGoogleBar {
+  display: none !important;
+}
+
+/* When top bar is hidden, remove padding/margin/top from main content areas */
+html.gemini-topbar-hidden main,
+html.gemini-topbar-hidden main.chat-app,
+html.gemini-topbar-hidden .main-content,
+html.gemini-topbar-hidden .content-container,
+html.gemini-topbar-hidden chat-window,
+html.gemini-topbar-hidden chat-app {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  top: 0 !important;
+}
+
+/* The thread scroller reserves 72px at the top for the top bar. Keep a small
+   gap once the bar is gone. (.chat-history excludes the sidebar's scroller.) */
+html.gemini-topbar-hidden infinite-scroller.chat-history {
+  padding-top: 16px !important;
+}
+
+/* Widen the thread. Gemini caps each block at 708px and centers it with auto
+   margins: the user's message, every top-level block of a response, and the
+   rows above and below the response. */
+html.gemini-topbar-hidden .chat-history user-query,
+html.gemini-topbar-hidden .chat-history .md-content > *,
+html.gemini-topbar-hidden .chat-history .response-container-header,
+html.gemini-topbar-hidden .chat-history .response-container-footer,
+html.gemini-topbar-hidden .chat-history thinking-overlay {
+  max-width: 90% !important;
+}
+
+/* ...but only once: tables nest a second .md-content inside a widened block. */
+html.gemini-topbar-hidden .chat-history .md-content .md-content > * {
+  max-width: 100% !important;
+}
+
+/* Table blocks are full-bleed, with side padding on .table-content that lines
+   the table up with a 708px column. Line them up with the wider one instead. */
+html.gemini-topbar-hidden .chat-history .md-content > .horizontal-scroll-wrapper {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html.gemini-topbar-hidden .chat-history .table-content {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* When sidebar is hidden, expand main content to full width */
+html.gemini-topbar-hidden chat-window,
+html.gemini-topbar-hidden .chat-window,
+html.gemini-topbar-hidden main.chat-app {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}

@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Build output
+dist/
+
+# Debug scripts
+debug_*.js
+
+# Chrome DevTools MCP (external tool)
+chrome-devtools-mcp-main/
+chrome-devtools-mcp-main.zip
